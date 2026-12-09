@@ -9,7 +9,7 @@
 
 #include "version.h"
 
-#define PLUGIN_VERSION_MAJOR 0U
+#define PLUGIN_VERSION_MAJOR 1U
 #define PLUGIN_VERSION_MINOR 0U
 #define PLUGIN_VERSION_PATCH 0U
 
