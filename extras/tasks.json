@@ -1,0 +1,39 @@
+/**
+ * Required Notice: Copyright (c) 2026 Sébastien Schutz (DevTigerart)
+ *
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+ 
+ {
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "linux/check user code",
+      "type": "shell",
+      "command": "${workspaceFolder}/lcs-plugin-linux-v__VERSION__",
+      "args": ["${workspaceFolder}", "1"],
+      "problemMatcher": []
+    },
+    {
+      "label": "linux/next exercise",
+      "type": "shell",
+      "command": "${workspaceFolder}/lcs-plugin-linux-v__VERSION__",
+      "args": ["${workspaceFolder}", "2"],
+      "problemMatcher": []
+    },
+    {
+      "label": "windows/check user code",
+      "type": "shell",
+      "command": "${workspaceFolder}/lcs-plugin-windows-v__VERSION__",
+      "args": ["${workspaceFolder}", "1"],
+      "problemMatcher": []
+    },
+    {
+      "label": "windows/next exercise",
+      "type": "shell",
+      "command": "${workspaceFolder}/lcs-plugin-windows-v__VERSION__",
+      "args": ["${workspaceFolder}", "2"],
+      "problemMatcher": []
+    }
+  ]
+}
