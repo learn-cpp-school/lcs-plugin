@@ -133,14 +133,15 @@ jobs:
           echo "tag=$version" >> "$GITHUB_OUTPUT"
           echo "target_branch=$target_branch" >> "$GITHUB_OUTPUT"
 
-      - name: Set release version in VS Code tasks
+      - name: Set release version and filename in VS Code tasks
         env:
           VERSION: ${{ steps.version.outputs.tag }}
         shell: bash
         run: |
           version="${VERSION#v}"
           sed "s/__VERSION__/${version}/g" release-assets/tasks.json > release-assets/tasks.json.tmp
-          mv release-assets/tasks.json.tmp release-assets/tasks.json
+          mv release-assets/tasks.json.tmp "release-assets/tasks-${VERSION}.json"
+          rm release-assets/tasks.json
 
       - name: Add platform and version to executable filenames
         env:
@@ -149,14 +150,14 @@ jobs:
         run: |
           version="${VERSION#v}"
           if [ -f release-assets/lcs-plugin ]; then
-            mv release-assets/lcs-plugin "release-assets/lcs-plugin-linux-${version}"
+            mv release-assets/lcs-plugin "release-assets/lcs-plugin-linux-v${version}"
           else
             echo "Linux executable was not found in the build artifacts." >&2
             exit 1
           fi
 
           if [ -f release-assets/lcs-plugin.exe ]; then
-            mv release-assets/lcs-plugin.exe "release-assets/lcs-plugin-windows-${version}"
+            mv release-assets/lcs-plugin.exe "release-assets/lcs-plugin-windows-v${version}.exe"
           else
             echo "Windows executable was not found in the build artifacts." >&2
             exit 1
